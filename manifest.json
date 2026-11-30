@@ -1,25 +1,23 @@
 {
-  "id": "/DD/",
-  "name": "Dere Digaf | Smart Loan Calculator",
-  "short_name": "Dere Digaf",
-  "description": "Smart loan and reducing-balance amortization calculator for Digaf Microfinance loan officers.",
-  "start_url": "/DD/index.html",
-  "scope": "/DD/",
+  "name": "Digaf Loan Calculator",
+  "short_name": "Digaf Calc",
+  "description": "Professional Loan Calculation System for Digaf",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#10091f",
-  "theme_color": "#130b25",
-  "lang": "en",
-  "dir": "ltr",
-  "categories": [
-    "finance"
-  ],
+  "background_color": "#F7F5FC",
+  "theme_color": "#123b35",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
