@@ -1,31 +1,32 @@
-[11/30/2026 2:33 PM] Dere: <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b35">
+<link rel="manifest" href="manifest.json">
 <title>DIGAF LOAN CALCULATOR</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f5;color:#172b27;font:16px system-ui}
-header{background:#123b35;color:violet;padding:22px 18px}
+body{margin:0;background:#F7F5FC;color:#172b27;font:16px system-ui}
+header{background:#123b35;color:#fff;padding:22px 18px}
 header h1{font-size:21px;margin:0 0 10px}
 header p{margin:10px 0 0;opacity:.9}
 main{max-width:650px;margin:auto;padding:16px}
-.card{background:violet;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #102a2010}
+.card{background:#F0EBFA;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #102a2010}
 h2{font-size:17px;margin:0 0 13px}
 .field{margin:10px 0}
 .field label{display:block;font-size:13px;color:#52645f;margin-bottom:5px}
-select,input{width:100%;padding:12px;border:1px solid #cbd6d2;border-radius:10px;font-size:16px}
-.hero{background:#dceee8}
+select,input{width:100%;padding:12px;border:1px solid #cfc5e2;border-radius:10px;font-size:16px;background:#fff;color:#172b27}
+.hero{background:#E8DDF8}
 .hero small{font-weight:700}
 .hero strong{display:block;font-size:30px;margin:5px 0}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0ef}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e5deef}
 .row b{text-align:right}
 button{width:100%;padding:13px;border:0;border-radius:10px;background:#123b35;color:white;font-size:16px;font-weight:650}
 .note{font-size:12px;line-height:1.5;color:#63716d}
 table{border-collapse:collapse;min-width:690px;width:100%;font-size:12px}
-th,td{padding:7px 5px;border-bottom:1px solid #edf0ef;text-align:right}
+th,td{padding:7px 5px;border-bottom:1px solid #e5deef;text-align:right}
 th:first-child,td:first-child{text-align:center}
 </style>
 </head>
@@ -71,7 +72,7 @@ th:first-child,td:first-child{text-align:center}
 <section class="card">
 <h2>Monthly amortization schedule</h2>
 <p class="note">Reducing-balance schedule: monthly interest is calculated on the opening balance; the rest of the installment reduces principal.</p>
-[11/30/2026 2:33 PM] Dere: <div style="overflow-x:auto">
+<div style="overflow-x:auto">
 <table>
 <thead><tr><th>Month</th><th>Opening balance</th><th>Installment</th><th>Interest</th><th>Principal</th><th>Closing balance</th></tr></thead>
 <tbody id="scheduleBody"></tbody>
