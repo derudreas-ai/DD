@@ -1,116 +1,1981 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b35">
-<link rel="manifest" href="manifest.json">
-<title>DIGAF LOAN CALCULATOR</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#F7F5FC;color:#172b27;font:16px system-ui}
-header{background:#123b35;color:#fff;padding:22px 18px}
-header h1{font-size:21px;margin:0 0 10px}
-header p{margin:10px 0 0;opacity:.9}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:#F0EBFA;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #102a2010}
-h2{font-size:17px;margin:0 0 13px}
-.field{margin:10px 0}
-.field label{display:block;font-size:13px;color:#52645f;margin-bottom:5px}
-select,input{width:100%;padding:12px;border:1px solid #cfc5e2;border-radius:10px;font-size:16px;background:#fff;color:#172b27}
-.hero{background:#E8DDF8}
-.hero small{font-weight:700}
-.hero strong{display:block;font-size:30px;margin:5px 0}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e5deef}
-.row b{text-align:right}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#123b35;color:white;font-size:16px;font-weight:650}
-.note{font-size:12px;line-height:1.5;color:#63716d}
-table{border-collapse:collapse;min-width:690px;width:100%;font-size:12px}
-th,td{padding:7px 5px;border-bottom:1px solid #e5deef;text-align:right}
-th:first-child,td:first-child{text-align:center}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b21b6" />
+  <meta name="description" content="Digaf Microfinance Dire Dawa Branch Daily Credit & Escalation Hub — Access Beyond Limit. Built by Dereje Solomon (Senior Loan Officer & Admin)." />
+  <link id="dynamic-manifest-link" rel="manifest" href="" />
+  <title>Digaf Dire Dawa Daily Credit &amp; Escalation Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --digaf-violet: #5b21b6;
+      --digaf-violet-deep: #4c1d95;
+      --digaf-violet-accent: #7c3aed;
+      --digaf-surface: #f5f3ff;
+      --digaf-surface-soft: #ede9fe;
+      --digaf-card: #ffffff;
+      --digaf-ink: #1e1b4b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--digaf-surface);
+      color: var(--digaf-ink);
+      overflow-x: hidden;
+    }
+
+    .digaf-violet-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #4c1d95 0% 45%, #7c3aed 45% 80%, #c4b5fd 80% 100%);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c4b5fd;
+      border-radius: 9999px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd6fe !important;
+      }
+    }
+  </style>
 </head>
-<body>
-<header>
-<h1>DIGAF LOAN CALCULATOR</h1>
-<select id="mode">
-<option value="32">Muya Collateral</option>
-<option value="24">Minda and Muya 365</option>
-</select>
-<p>Professional Loan Calculation System</p>
-</header>
-<main>
-<section class="card">
-<h2>Loan inputs</h2>
-<div class="field"><label>Loan amount (ETB)</label><input id="p" type="number" min="0" value="1000000"></div>
-<div class="field"><label>Repayment period (months)</label><input id="n" type="number" min="1" value="12"></div>
-<div class="field"><label>Annual interest rate (%)</label><input id="r" type="number" min="0" step=".01" value="32"></div>
-<h2 style="margin-top:18px">Charges and rates</h2>
-<div class="field"><label>Service charge (%)</label><input id="s" type="number" min="0" step=".01" value="10"></div>
-<div class="field"><label>VAT on service charge (%)</label><input id="v" type="number" min="0" step=".01" value="15"></div>
-<div class="field"><label>Life insurance (%) — blank in Excel treated as 0</label><input id="i" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label>Stamp duty (% for Muya Collateral, ETB for Minda and Muya 365)</label><input id="d" type="number" min="0" step=".01" value="1"></div>
-<div class="field"><label>Disaster recovery (%)</label><input id="x" type="number" min="0" step=".01" value="1"></div>
-</section>
-<section class="card hero">
-<small>MONTHLY REPAYMENT</small>
-<strong id="monthly"></strong>
-<div class="row"><span>Total repayments</span><b id="total"></b></div>
-<div class="row"><span>Total interest</span><b id="interest"></b></div>
-</section>
-<section class="card">
-<h2>Calculation summary</h2>
-<div class="row"><span>Service charge</span><b id="service"></b></div>
-<div class="row"><span>VAT</span><b id="vat"></b></div>
-<div class="row"><span>Life insurance</span><b id="insurance"></b></div>
-<div class="row"><span>Stamp duty</span><b id="stamp"></b></div>
-<div class="row"><span>Disaster recovery</span><b id="disaster"></b></div>
-<div class="row"><b>Total charges</b><b id="charges"></b></div>
-<div class="row"><b>Cash on hand</b><b id="cash"></b></div>
-<div class="row"><b>Salary guarantee (3 installments)</b><b id="salary"></b></div>
-</section>
-<section class="card">
-<h2>Monthly amortization schedule</h2>
-<p class="note">Reducing-balance schedule: monthly interest is calculated on the opening balance; the rest of the installment reduces principal.</p>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>Month</th><th>Opening balance</th><th>Installment</th><th>Interest</th><th>Principal</th><th>Closing balance</th></tr></thead>
-<tbody id="scheduleBody"></tbody>
-</table>
-</div>
-<p class="note" id="scheduleTotal"></p>
-</section>
-<button id="reset">Reset to Excel defaults</button>
-<p class="note">In the uploaded workbook, the life-insurance input cell B8 is blank and calculates as zero. Stamp duty is a 1% loan-amount charge according to the workbook. Confirm these settings and repayment method with Digaf policy before live use.</p>
-</main>
-<script>
-const mode=document.getElementById("mode");
-const ids=['p','n','r','s','v','i','d','x'];
-const fmt=x=>'ETB '+(Number.isFinite(x)?x:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calc(){
- let [p,n,r,s,v,i,d,x]=ids.map(k=>Math.max(0,Number(document.getElementById(k).value)||0));
- n=Math.max(1,Math.min(600,Math.floor(n)));
- let mr=r/1200,m=mr===0?p/n:p*mr/(1-Math.pow(1+mr,-n)),t=m*n;
- let sc=p*s/100,vat=sc*v/100,ins=p*i/100,stamp=mode.value==="32"?p*d/100:d,dis=p*x/100,ch=sc+vat+ins+stamp+dis;
- let vals={monthly:m,total:t,interest:t-p,service:sc,vat,insurance:ins,stamp,disaster:dis,charges:ch,cash:p-ch,salary:m*3};
- Object.entries(vals).forEach(([k,val])=>document.getElementById(k).textContent=fmt(val));
- let bal=p,rows=[],paid=0;
- for(let month=1;month<=n&&bal>.005;month++){
-  let opening=bal,intr=opening*mr,pay=Math.min(m,opening+intr),prin=Math.max(0,pay-intr);
-  bal=Math.max(0,opening-prin);
-  if(month===n||bal<.005)bal=0;
-  paid+=pay;rows.push([month,opening,pay,intr,prin,bal]);
- }
- document.getElementById('scheduleBody').innerHTML=rows.map(a=>'<tr>'+a.map((v,j)=>'<td>'+(j===0?v:fmt(v))+'</td>').join('')+'</tr>').join('');
- document.getElementById('scheduleTotal').textContent='Scheduled total: '+fmt(paid)+' | Closing balance: '+fmt(rows.length?rows[rows.length-1][5]:0);
-}
-mode.onchange=()=>{
- let v=mode.value==='32'?[1000000,12,32,10,15,0,1,1]:[100000,12,24,9,15,5,5,1];
- v.forEach((v,i)=>document.getElementById(ids[i]).value=v);calc();
-};
-ids.forEach(k=>document.getElementById(k).addEventListener('input',calc));
-document.getElementById('reset').onclick=()=>{mode.onchange()};
-calc();
-</script>
+<body class="min-h-screen flex flex-col bg-[#f5f3ff] text-[#1e1b4b]">
+  <!-- Digaf Violet Top Accent Bar -->
+  <div class="digaf-violet-bar w-full no-print"></div>
+
+  <!-- Top Navigation & Session Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-violet-200/80 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity + Custom Digaf Violet & White Emblem SVG -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-[#4c1d95] flex items-center justify-center shadow-xs shrink-0 border border-violet-300/50">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Digaf Violet Emblem — Access Beyond Limit">
+            <circle cx="18" cy="18" r="15" stroke="#ddd6fe" stroke-width="1.8" stroke-dasharray="3 2" />
+            <path d="M10 24L18 10L26 24H10Z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M18 14L22.5 22H13.5L18 14Z" fill="#a78bfa" />
+            <circle cx="18" cy="9" r="2" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-black tracking-tight text-[#1e1b4b] truncate">
+              Digaf Dire Dawa Daily Credit &amp; Escalation Hub
+            </h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#ede9fe] text-[#4c1d95] border border-violet-300/80">
+              Access Beyond Limit
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-600 truncate">
+            Dire Dawa Branch • Lead &amp; Admin: <strong class="text-[#1e1b4b]">Dereje Solomon</strong> (+251938666679 • derudreams@gmail.com)
+          </p>
+        </div>
+      </div>
+
+      <!-- Status, Role & Action Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span id="sync-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f5f3ff] text-[#4c1d95] border border-violet-200 flex items-center gap-1.5">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-[#7c3aed]"></span>
+          <span id="sync-status-text">Local Store Ready</span>
+        </span>
+
+        <span id="active-role-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#4c1d95] text-white">
+          Senior LO &amp; Admin
+        </span>
+
+        <button id="install-pwa-btn" type="button" onclick="openInstallModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ede9fe] hover:bg-violet-200/80 text-[#4c1d95] border border-violet-300 transition cursor-pointer">
+          Install App
+        </button>
+
+        <button type="button" onclick="openSignInModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b] border border-violet-200 transition cursor-pointer">
+          Switch / Sign In
+        </button>
+
+        <button type="button" onclick="lockSession()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1e1b4b] hover:bg-[#4c1d95] text-white transition cursor-pointer">
+          Lock
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Workflow Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 border-t border-violet-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar py-2">
+      <button id="tab-btn-workflow" type="button" onclick="switchTab('workflow')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer bg-[#5b21b6] text-white">
+        1. Daily Credit &amp; Escalation
+      </button>
+      <button id="tab-btn-tools" type="button" onclick="switchTab('tools')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b]">
+        2. Eligibility &amp; Overdue Risk
+      </button>
+      <button id="tab-btn-gps" type="button" onclick="switchTab('gps')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b]">
+        3. GPS &amp; Field Control
+      </button>
+      <button id="tab-btn-audit" type="button" onclick="switchTab('audit')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b]">
+        4. Audit &amp; Sync Settings
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast / Status Notification Banner -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#1e1b4b] text-white px-4 py-3 rounded-2xl shadow-lg border border-violet-400/50 text-xs font-semibold flex items-center gap-2.5 no-print">
+    <span class="w-2.5 h-2.5 rounded-full bg-violet-300 shrink-0"></span>
+    <span id="toast-message">Ready</span>
+  </div>
+
+  <!-- Session Lock Overlay -->
+  <div id="session-lock-screen" class="hidden fixed inset-0 z-50 bg-[#1e1b4b]/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-violet-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#ede9fe] text-[#4c1d95]">
+          Session Locked • Access Beyond Limit
+        </span>
+        <span class="text-[11px] font-bold text-slate-400">Dire Dawa Branch</span>
+      </div>
+      <h2 class="text-lg font-black text-[#1e1b4b]">Unlock Digaf Credit &amp; Escalation Hub</h2>
+      <p class="text-xs text-slate-600">
+        Enter session PIN or select your authorized role profile to resume daily credit reporting and escalation.
+      </p>
+      <div>
+        <label for="unlock-pin-input" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Access PIN (Default Demo PIN: 2026)</label>
+        <input id="unlock-pin-input" type="password" value="2026" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2.5 text-sm font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]" />
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" onclick="unlockSession()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white text-xs font-extrabold transition cursor-pointer">
+          Unlock Session
+        </button>
+        <button type="button" onclick="unlockSession(); openSignInModal();" class="py-2.5 px-3.5 rounded-xl bg-[#ede9fe] hover:bg-violet-200 text-[#4c1d95] text-xs font-bold transition cursor-pointer">
+          Switch Role
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+    <!-- Hero Cascade Summary Card -->
+    <section class="bg-white rounded-3xl border border-violet-200/80 shadow-xs p-4 sm:p-6 print-card">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-violet-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#f5f3ff] text-[#5b21b6] border border-violet-200">
+              4-Tier Escalation Chain
+            </span>
+            <span id="report-lock-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#ede9fe] text-[#4c1d95] border border-violet-200">
+              Daily Report: Open for Review
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-black text-[#1e1b4b] mt-1.5">
+            Dire Dawa Branch Daily Credit Pipeline &amp; Executive Escalation
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Junior Loan Officers (Dire Dawa) &rarr; <strong>Dereje Solomon</strong> (Senior LO &amp; Admin) &rarr; Dire Dawa Branch Manager &rarr; Operational CEO (Addis Ababa).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <label for="reporting-date-picker" class="text-xs font-bold text-slate-600">Report Date:</label>
+          <input id="reporting-date-picker" type="date" onchange="handleDateChange()" class="rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-1.5 text-xs font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]" />
+          <button type="button" onclick="copyEscalationReport()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#5b21b6] hover:bg-[#4c1d95] text-white transition cursor-pointer">
+            Copy Daily Report
+          </button>
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b] border border-violet-200 transition cursor-pointer">
+            Print / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Tier Pipeline Stages Strip -->
+      <div id="cascade-stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4"></div>
+
+      <!-- Daily KPI Row -->
+      <div id="daily-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4"></div>
+    </section>
+
+    <!-- TAB 1: DAILY CREDIT & ESCALATION WORKFLOW -->
+    <section id="tab-panel-workflow" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Junior Loan Officer Entry & Field Check-In Form -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-4 no-print">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-violet-100">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Tier 1 • Field &amp; Desk Entry</span>
+              <h3 class="text-base font-extrabold text-[#1e1b4b]">Junior Loan Officer Daily Log</h3>
+            </div>
+            <span id="jr-form-permission-pill" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#f5f3ff] text-[#4c1d95]">
+              Active
+            </span>
+          </div>
+
+          <form id="junior-entry-form" onsubmit="handleJuniorEntrySubmit(event)" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="entry-officer" class="block font-bold text-slate-700 mb-1">Junior Loan Officer</label>
+                <select id="entry-officer" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]"></select>
+              </div>
+              <div>
+                <label for="entry-product" class="block font-bold text-slate-700 mb-1">Digaf Loan Product</label>
+                <select id="entry-product" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]">
+                  <option value="Minda 30">Minda 30 (Salary Advance 30d)</option>
+                  <option value="Demoz Salary Advance">Demoz Salary Advance (Up to 5x)</option>
+                  <option value="Muya / SME">Muya / SME Business Loan</option>
+                  <option value="ዱቤ በድጋፍ (BNPL)">ዱቤ በድጋፍ (BNPL)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="entry-borrower" class="block font-bold text-slate-700 mb-1">Borrower / Segment Reference</label>
+                <input id="entry-borrower" type="text" required placeholder="e.g., Kebele 02 Retail Stall / Civil Servant" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] focus:bg-white px-3 py-2 font-medium outline-none focus:border-[#5b21b6]" />
+              </div>
+              <div>
+                <label for="entry-kebele" class="block font-bold text-slate-700 mb-1">Dire Dawa Sub-Area / Kebele</label>
+                <input id="entry-kebele" type="text" required placeholder="e.g., Sabian, Taiwan Market, Melka Jebdu" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] focus:bg-white px-3 py-2 font-medium outline-none focus:border-[#5b21b6]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="entry-amount" class="block font-bold text-slate-700 mb-1">Amount (ETB)</label>
+                <input id="entry-amount" type="number" min="0" step="100" required value="25000" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] focus:bg-white px-3 py-2 font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]" />
+              </div>
+              <div>
+                <label for="entry-stage" class="block font-bold text-slate-700 mb-1">Appraisal Status</label>
+                <select id="entry-stage" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-2.5 py-2 font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]">
+                  <option value="Field Verified">Field Verified</option>
+                  <option value="Appraised - Ready">Appraised - Ready</option>
+                  <option value="Disbursed Today">Disbursed Today</option>
+                  <option value="Follow-Up Required">Follow-Up Required</option>
+                </select>
+              </div>
+              <div>
+                <label for="entry-risk" class="block font-bold text-slate-700 mb-1">Risk / Overdue Flag</label>
+                <select id="entry-risk" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-2.5 py-2 font-bold text-[#1e1b4b] outline-none focus:border-[#5b21b6]">
+                  <option value="Normal">Normal</option>
+                  <option value="Due Soon">Due Soon</option>
+                  <option value="Overdue Watch">Overdue Watch</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="entry-notes" class="block font-bold text-slate-700 mb-1">Field Verification &amp; Cash-Flow Notes</label>
+              <textarea id="entry-notes" rows="2" required placeholder="Verify business license, employer payroll deduction, stall stock, or repayment commitment..." class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] focus:bg-white p-2.5 font-medium outline-none focus:border-[#5b21b6]"></textarea>
+            </div>
+
+            <!-- Junior Self GPS Check-In & Consent Box -->
+            <div class="bg-[#f5f3ff] rounded-2xl border border-violet-200 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6] block">My GPS Check-In Status</span>
+                  <p id="junior-self-gps-summary" class="font-bold text-[#1e1b4b]">Ready for GPS check-in</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="captureJuniorGps()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#ede9fe] text-[#4c1d95] border border-violet-300 font-bold transition cursor-pointer">
+                    Check In GPS
+                  </button>
+                  <button type="button" onclick="useDireDawaFallbackPin()" class="px-2.5 py-1.5 rounded-xl bg-[#ede9fe] hover:bg-violet-200 text-[#4c1d95] border border-violet-300 font-bold transition cursor-pointer">
+                    DD Pin
+                  </button>
+                </div>
+              </div>
+              <label class="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer">
+                <input id="junior-gps-consent" type="checkbox" checked class="mt-0.5 rounded border-violet-300 text-[#5b21b6]" />
+                <span>I consent to record my own check-in location for Dire Dawa field verification (other officers' coordinates are restricted to Admin).</span>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white font-extrabold text-sm shadow-xs transition cursor-pointer">
+              Submit Entry to Dereje Solomon (Senior LO)
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Senior LO Consolidation, Branch Manager & Operational CEO Escalation -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Junior Entries & Senior Review Queue -->
+          <div class="bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-3.5 print-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-100">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7c3aed]">Tier 2 • Dereje Solomon (Senior LO &amp; Admin)</span>
+                <h3 class="text-base font-extrabold text-[#1e1b4b]">Dire Dawa Junior Entries &amp; Senior Verification</h3>
+              </div>
+              <span id="entries-count-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-[#f5f3ff] text-[#4c1d95]">
+                0 Entries
+              </span>
+            </div>
+            <div id="junior-entries-list" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
+          </div>
+
+          <!-- Consolidation & Escalation Controls (Senior LO -> Branch Manager -> Operational CEO) -->
+          <div class="bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-4 print-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-100">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Tiers 2, 3 &amp; 4 • Escalation Chain</span>
+                <h3 class="text-base font-extrabold text-[#1e1b4b]">Consolidated Dire Dawa Report &amp; Executive Sign-Off</h3>
+              </div>
+              <button id="toggle-lock-btn" type="button" onclick="toggleDailyReportLock()" class="no-print px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b] border border-violet-200 transition cursor-pointer">
+                Lock Daily Report
+              </button>
+            </div>
+
+            <div>
+              <label for="senior-consolidation-note" class="block text-xs font-bold text-slate-700 mb-1">
+                Senior Loan Officer Consolidation Note (Dereje Solomon)
+              </label>
+              <textarea id="senior-consolidation-note" rows="2" placeholder="Summarize Dire Dawa loan demand, verification quality, overdue alerts, and branch readiness..." class="w-full rounded-2xl border border-violet-200 bg-[#f5f3ff] focus:bg-white p-3 text-xs font-medium outline-none focus:border-[#5b21b6]"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="consolidateAndEscalateToManager()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#5b21b6] hover:bg-[#4c1d95] text-white transition cursor-pointer">
+                1. Consolidate &amp; Escalate to Branch Manager
+              </button>
+              <button type="button" onclick="forwardToOperationalCeo()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#7c3aed] hover:bg-[#5b21b6] text-white transition cursor-pointer">
+                2. Branch Manager: Forward to Operational CEO (Addis Ababa)
+              </button>
+            </div>
+
+            <!-- Dire Dawa Branch Manager Remarks -->
+            <div class="bg-[#f5f3ff] rounded-2xl border border-violet-200 p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4c1d95]">Tier 3 • Dire Dawa Branch Manager Review</span>
+                <span id="manager-status-label" class="text-[11px] font-bold text-slate-500">Pending Escalation</span>
+              </div>
+              <textarea id="manager-remarks-input" rows="2" placeholder="Branch Manager sign-off remarks for Dire Dawa daily performance &amp; escalation to Addis Ababa..." class="w-full rounded-xl border border-violet-200 bg-white p-2.5 text-xs font-medium outline-none focus:border-[#5b21b6]"></textarea>
+              <button type="button" onclick="saveManagerRemarks()" class="no-print px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1e1b4b] hover:bg-[#4c1d95] text-white transition cursor-pointer">
+                Save Branch Manager Sign-Off
+              </button>
+            </div>
+
+            <!-- Operational CEO (Addis Ababa) Executive Escalation Box -->
+            <div class="bg-[#2e1065] text-white rounded-2xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-violet-200 block">Tier 4 • Operational CEO (Addis Ababa) — Read-Only Executive View</span>
+                  <h4 id="ceo-escalation-title" class="text-sm font-extrabold">Awaiting Escalated Dire Dawa Daily Report</h4>
+                </div>
+                <span id="ceo-escalation-badge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-white/10 text-violet-100">
+                  Not Yet Forwarded
+                </span>
+              </div>
+              <pre id="ceo-report-preview" class="text-[11px] leading-relaxed text-violet-50/95 whitespace-pre-wrap font-sans bg-black/25 rounded-xl p-3 border border-white/10 max-h-52 overflow-y-auto custom-scrollbar"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ELIGIBILITY & OVERDUE RISK HELPER -->
+    <section id="tab-panel-tools" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Quick Loan Eligibility & Indicative Fee Calculator -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-4">
+          <div class="pb-3 border-b border-violet-100">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Indicative Credit Sizing</span>
+            <h3 class="text-base font-extrabold text-[#1e1b4b]">Digaf Eligibility &amp; Fee Helper</h3>
+            <p class="text-[11px] text-slate-600 mt-0.5">
+              Indicative checks for Minda 30 (1/3 gross salary up to 10,000 ETB), Demoz Salary Advance (up to 5x gross salary up to 150,000 ETB), Muya / SME, and ዱቤ በድጋፍ (BNPL).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label for="calc-product" class="block font-bold text-slate-700 mb-1">Product Line</label>
+              <select id="calc-product" onchange="calculateEligibility()" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-bold text-[#1e1b4b] outline-none">
+                <option value="Minda 30">Minda 30</option>
+                <option value="Demoz Salary Advance">Demoz Salary Advance</option>
+                <option value="Muya / SME">Muya / SME</option>
+                <option value="ዱቤ በድጋፍ (BNPL)">ዱቤ በድጋፍ (BNPL)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calc-salary" class="block font-bold text-slate-700 mb-1">Monthly Gross Salary / Income (ETB)</label>
+              <input id="calc-salary" type="number" min="0" step="500" value="18000" oninput="calculateEligibility()" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-bold text-[#1e1b4b] outline-none" />
+            </div>
+            <div>
+              <label for="calc-requested" class="block font-bold text-slate-700 mb-1">Requested Amount (ETB)</label>
+              <input id="calc-requested" type="number" min="0" step="500" value="6000" oninput="calculateEligibility()" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-bold text-[#1e1b4b] outline-none" />
+            </div>
+            <div>
+              <label for="calc-fee-rate" class="block font-bold text-slate-700 mb-1">Indicative Service Fee (%)</label>
+              <input id="calc-fee-rate" type="number" min="0" max="50" step="0.5" value="5" oninput="calculateEligibility()" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-bold text-[#1e1b4b] outline-none" />
+            </div>
+          </div>
+
+          <div id="eligibility-result-box" class="bg-[#f5f3ff] rounded-2xl border border-violet-200 p-4 space-y-2 text-xs"></div>
+
+          <button type="button" onclick="pushCalculatorToDailyEntry()" class="w-full py-2.5 px-4 rounded-xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white text-xs font-extrabold transition cursor-pointer">
+            Send Indicative Amount to Daily Report Log
+          </button>
+        </div>
+
+        <!-- Overdue & Risk Follow-Up Tracker -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-4">
+          <div class="pb-3 border-b border-violet-100">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7c3aed]">Dire Dawa Portfolio Watch</span>
+            <h3 class="text-base font-extrabold text-[#1e1b4b]">Overdue &amp; Risk Follow-Up Tracker</h3>
+          </div>
+
+          <form onsubmit="addRiskWatchItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs bg-[#f5f3ff] p-3.5 rounded-2xl border border-violet-200">
+            <input id="risk-borrower" type="text" required placeholder="Borrower / Account" class="rounded-xl border border-violet-200 bg-white px-3 py-2 font-medium outline-none" />
+            <input id="risk-kebele" type="text" required placeholder="Kebele / Market" class="rounded-xl border border-violet-200 bg-white px-3 py-2 font-medium outline-none" />
+            <select id="risk-status" class="rounded-xl border border-violet-200 bg-white px-2.5 py-2 font-bold text-[#1e1b4b] outline-none">
+              <option value="Overdue">Overdue</option>
+              <option value="Due Soon">Due Soon</option>
+              <option value="On Track">On Track</option>
+            </select>
+            <button type="submit" class="rounded-xl bg-[#7c3aed] hover:bg-[#5b21b6] text-white font-extrabold px-3 py-2 transition cursor-pointer">
+              Add Watch Item
+            </button>
+          </form>
+
+          <div id="risk-tracker-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GPS & FIELD CONTROL (ADMIN-CONTROLLED + JUNIOR SELF CHECK-IN) -->
+    <section id="tab-panel-gps" class="hidden space-y-6">
+      <!-- Junior Self-Check-In Card (Visible to Junior LOs) -->
+      <div id="junior-gps-only-card" class="bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-3">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Junior Loan Officer • Own Location Status Only</span>
+        <h3 class="text-base font-extrabold text-[#1e1b4b]">My Field GPS Check-In &amp; Consent</h3>
+        <p class="text-xs text-slate-600">
+          As a Junior Loan Officer, you can check in your own location for Dire Dawa field appraisals and daily reporting. Branch geofence settings and other officers' coordinates are restricted to Admin (Dereje Solomon).
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onclick="captureJuniorGps()" class="px-3.5 py-2 rounded-xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white text-xs font-extrabold transition cursor-pointer">
+            Capture My GPS Now
+          </button>
+          <button type="button" onclick="useDireDawaFallbackPin()" class="px-3.5 py-2 rounded-xl bg-[#ede9fe] hover:bg-violet-200 text-[#4c1d95] text-xs font-bold transition cursor-pointer">
+            Use Dire Dawa Fallback Pin
+          </button>
+        </div>
+        <p id="gps-tab-junior-status" class="text-xs font-bold text-[#1e1b4b] pt-1"></p>
+      </div>
+
+      <!-- Admin GPS Policy & Live Field Officer Table (Visible to Senior LO / Admin & Branch Manager Exceptions) -->
+      <div id="admin-gps-control-card" class="bg-white rounded-3xl border-2 border-[#5b21b6]/30 shadow-xs p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-violet-100">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Admin GPS Control • Dereje Solomon</span>
+            <h3 class="text-lg font-black text-[#1e1b4b]">Dire Dawa Geofence Policy &amp; Field Officer GPS Table</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Default Dire Dawa Geofence: <strong>9.5911° N, 41.8661° E</strong>. Monitor check-in coordinates, Haversine distance, accuracy, geofence status, and ping field officers.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggle-tracking-policy-btn" type="button" onclick="toggleFieldTrackingPolicy()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#5b21b6] hover:bg-[#4c1d95] text-white transition cursor-pointer">
+              Field Tracking: ENABLED
+            </button>
+            <button type="button" onclick="pingAllOfficersGps()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#7c3aed] hover:bg-[#5b21b6] text-white transition cursor-pointer">
+              Ping All Field Officers
+            </button>
+          </div>
+        </div>
+
+        <!-- Geofence & Tracking Policy Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-[#f5f3ff] rounded-2xl border border-violet-200 p-4 text-xs">
+          <div>
+            <label for="geo-lat-input" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Center Lat (°N)</label>
+            <input id="geo-lat-input" type="number" step="0.0001" value="9.5911" class="w-full rounded-xl border border-violet-200 bg-white px-2.5 py-2 font-bold text-[#1e1b4b] outline-none" />
+          </div>
+          <div>
+            <label for="geo-lng-input" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Center Lng (°E)</label>
+            <input id="geo-lng-input" type="number" step="0.0001" value="41.8661" class="w-full rounded-xl border border-violet-200 bg-white px-2.5 py-2 font-bold text-[#1e1b4b] outline-none" />
+          </div>
+          <div>
+            <label for="geo-radius-input" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Radius (km)</label>
+            <input id="geo-radius-input" type="number" step="0.5" min="1" max="200" value="25" class="w-full rounded-xl border border-violet-200 bg-white px-2.5 py-2 font-bold text-[#1e1b4b] outline-none" />
+          </div>
+          <div>
+            <label for="geo-accuracy-input" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Max Accuracy (m)</label>
+            <input id="geo-accuracy-input" type="number" step="5" min="5" max="5000" value="150" class="w-full rounded-xl border border-violet-200 bg-white px-2.5 py-2 font-bold text-[#1e1b4b] outline-none" />
+          </div>
+          <div>
+            <label for="geo-require-select" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">GPS Requirement</label>
+            <select id="geo-require-select" class="w-full rounded-xl border border-violet-200 bg-white px-2.5 py-2 font-bold text-[#1e1b4b] outline-none">
+              <option value="required">Required on Submit</option>
+              <option value="optional">Optional / Fallback</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="saveGeofencePolicy()" class="w-full py-2 px-3 rounded-xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white font-extrabold transition cursor-pointer">
+              Save Policy
+            </button>
+          </div>
+        </div>
+
+        <!-- Field Officer GPS Status & Distance Table -->
+        <div class="rounded-2xl border border-violet-200 overflow-hidden">
+          <div class="px-4 py-2.5 bg-[#f5f3ff] border-b border-violet-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-[#1e1b4b]">Dire Dawa Field Officer GPS Status &amp; Distance Table</span>
+            <span id="geofence-active-summary" class="font-bold text-[#5b21b6]"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#faf8ff] border-b border-violet-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <th class="py-2.5 px-3">Field Officer &amp; Zone</th>
+                  <th class="py-2.5 px-3">Coordinates</th>
+                  <th class="py-2.5 px-3">Distance</th>
+                  <th class="py-2.5 px-3">Accuracy</th>
+                  <th class="py-2.5 px-3">Geofence Status</th>
+                  <th class="py-2.5 px-3">Last Check-In</th>
+                  <th class="py-2.5 px-3 text-right">Ping</th>
+                </tr>
+              </thead>
+              <tbody id="gps-officer-table-body" class="divide-y divide-violet-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AUDIT LOG & SYNC CONFIGURATION -->
+    <section id="tab-panel-audit" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Optional Firebase Realtime Database Sync Configuration -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-4">
+          <div class="pb-3 border-b border-violet-100">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Internet Cloud Sync</span>
+            <h3 class="text-base font-extrabold text-[#1e1b4b]">Firebase Realtime DB Endpoint</h3>
+            <p class="text-[11px] text-slate-600 mt-0.5">
+              Works immediately via <code>localStorage</code>. Add your Firebase Realtime Database URL to sync live across Dire Dawa and Addis Ababa.
+            </p>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="firebase-db-url" class="block font-bold text-slate-700 mb-1">Firebase Database Root URL</label>
+              <input id="firebase-db-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-medium outline-none focus:border-[#5b21b6]" />
+            </div>
+            <div>
+              <label for="firebase-branch-path" class="block font-bold text-slate-700 mb-1">Branch Path Key</label>
+              <input id="firebase-branch-path" type="text" value="digaf/dire_dawa/daily_hub" class="w-full rounded-xl border border-violet-200 bg-[#f5f3ff] px-3 py-2 font-medium outline-none focus:border-[#5b21b6]" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveFirebaseSyncConfig()" class="px-3.5 py-2 rounded-xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white font-extrabold transition cursor-pointer">
+                Save &amp; Sync Now
+              </button>
+              <button type="button" onclick="resetDemoDataset()" class="px-3.5 py-2 rounded-xl bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b] font-bold border border-violet-200 transition cursor-pointer">
+                Reset Dire Dawa Sample Data
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Immutable Audit Log -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-violet-200/80 shadow-xs p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-violet-100">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7c3aed]">Accountability &amp; Governance</span>
+              <h3 class="text-base font-extrabold text-[#1e1b4b]">Immutable Audit Trail</h3>
+            </div>
+            <span id="audit-count-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] text-[#4c1d95]">0 Events</span>
+          </div>
+          <div id="audit-log-list" class="space-y-2 max-h-[420px] overflow-y-auto custom-scrollbar pr-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-violet-200/80 py-4 px-4 text-center text-[11px] text-slate-600 no-print">
+    <strong>Digaf Microfinance — Dire Dawa Branch</strong> • Motto: <em>"Access Beyond Limit"</em> • Built by <strong>Dereje Solomon</strong> (Senior Loan Officer &amp; Admin • +251938666679 • derudreams@gmail.com)
+  </footer>
+
+  <!-- Role Sign-In / Access Switcher Modal -->
+  <div id="signin-modal" class="hidden fixed inset-0 z-50 bg-[#1e1b4b]/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-violet-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-violet-100 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b21b6]">Role-Based Access Control (RBAC)</span>
+          <h3 class="text-base font-black text-[#1e1b4b]">Select Active Staff Role &amp; Session</h3>
+        </div>
+        <button type="button" onclick="closeSignInModal()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b] cursor-pointer">
+          Close
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <button type="button" onclick="switchActiveRole('junior_lo', 'Dawit Bekele (Junior LO)')" class="text-left p-3.5 rounded-2xl border border-violet-200 hover:border-[#5b21b6] hover:bg-[#f5f3ff] transition cursor-pointer">
+          <div class="font-extrabold text-[#1e1b4b]">1. Junior Loan Officer</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Own entries, field checks &amp; own GPS status only.</div>
+        </button>
+
+        <button type="button" onclick="switchActiveRole('senior_lo_admin', 'Dereje Solomon (Senior LO & Admin)')" class="text-left p-3.5 rounded-2xl border-2 border-[#5b21b6] bg-[#f5f3ff] hover:bg-[#ede9fe] transition cursor-pointer">
+          <div class="font-extrabold text-[#4c1d95]">2. Senior LO &amp; Admin</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">Dereje Solomon • Consolidate, escalate, GPS &amp; audit control.</div>
+        </button>
+
+        <button type="button" onclick="switchActiveRole('branch_manager', 'Dire Dawa Branch Manager')" class="text-left p-3.5 rounded-2xl border border-violet-200 hover:border-[#5b21b6] hover:bg-[#f5f3ff] transition cursor-pointer">
+          <div class="font-extrabold text-[#1e1b4b]">3. Dire Dawa Branch Manager</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Review consolidated report, sign off &amp; forward to CEO.</div>
+        </button>
+
+        <button type="button" onclick="switchActiveRole('ops_ceo', 'Operational CEO (Addis Ababa)')" class="text-left p-3.5 rounded-2xl border border-violet-200 hover:border-[#5b21b6] hover:bg-[#f5f3ff] transition cursor-pointer">
+          <div class="font-extrabold text-[#1e1b4b]">4. Operational CEO (Addis Ababa)</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Read-only executive view of escalated Dire Dawa reports.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Instructions Modal -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-[#1e1b4b]/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-violet-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-violet-100 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7c3aed]">Progressive Web App (PWA)</span>
+          <h3 class="text-base font-black text-[#1e1b4b]">Install Digaf Dire Dawa Hub</h3>
+        </div>
+        <button type="button" onclick="closeInstallModal()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b] cursor-pointer">
+          Close
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs text-slate-700">
+        <p id="pwa-prompt-status" class="font-bold text-[#4c1d95] bg-[#f5f3ff] border border-violet-200 rounded-xl p-2.5">
+          PWA manifest &amp; service worker registered for home-screen and desktop installation.
+        </p>
+        <p><strong>Android (Chrome):</strong> Tap menu (<code>⋮</code>) &rarr; <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+        <p><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install</strong> icon in the address bar or browser menu &rarr; <strong>Install Digaf Dire Dawa Daily Credit &amp; Escalation Hub</strong>.</p>
+      </div>
+
+      <button id="trigger-native-install-btn" type="button" onclick="triggerNativeInstallPrompt()" class="hidden w-full py-2.5 px-4 rounded-xl bg-[#5b21b6] hover:bg-[#4c1d95] text-white text-xs font-extrabold transition cursor-pointer">
+        Install Now
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Digaf Dire Dawa Daily Credit & Escalation Hub
+     * Single-file PWA with 4-tier RBAC, daily credit & escalation workflow,
+     * eligibility & overdue risk helper, Admin GPS/geofence controls, and audit log.
+     */
+    const STORAGE_KEY = 'digaf_dd_credit_escalation_hub_v1';
+    const DEFAULT_GEOFENCE = {
+      lat: 9.5911,
+      lng: 41.8661,
+      radiusKm: 25,
+      maxAccuracyM: 150,
+      requireOnSubmit: true,
+      mode: 'checkin'
+    };
+
+    const JUNIOR_ROSTER = [
+      { id: 'jo-1', name: 'Dawit Bekele', zone: 'Sabian & Kezira, Dire Dawa', pin: { lat: 9.5965, lng: 41.8602, accuracyM: 22 } },
+      { id: 'jo-2', name: 'Selamawit Tadesse', zone: 'Taiwan Market & Legehare, Dire Dawa', pin: { lat: 9.5911, lng: 41.8661, accuracyM: 18 } },
+      { id: 'jo-3', name: 'Mahamed Abdi', zone: 'Melka Jebdu & Gende Kore, Dire Dawa', pin: { lat: 9.6032, lng: 41.8515, accuracyM: 30 } }
+    ];
+
+    let deferredInstallPrompt = null;
+    let juniorGpsDraft = null;
+    let state = loadInitialState();
+
+    function todayISO() {
+      const now = new Date();
+      const tzOffset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - tzOffset).toISOString().slice(0, 10);
+    }
+
+    function formatEtb(amount) {
+      return `${Number(amount || 0).toLocaleString('en-US')} ETB`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function createDefaultState(dateStr = todayISO()) {
+      const pings = {};
+      JUNIOR_ROSTER.forEach((jo, idx) => {
+        const dist = haversineKm(jo.pin.lat, jo.pin.lng, DEFAULT_GEOFENCE.lat, DEFAULT_GEOFENCE.lng);
+        pings[jo.name] = {
+          lat: jo.pin.lat,
+          lng: jo.pin.lng,
+          accuracyM: jo.pin.accuracyM,
+          distanceKm: Number(dist.toFixed(2)),
+          insideGeofence: dist <= DEFAULT_GEOFENCE.radiusKm,
+          source: 'Dire Dawa Field Check-In',
+          timestamp: `0${9 + idx}:15 AM`
+        };
+      });
+
+      return {
+        activeDate: dateStr,
+        session: {
+          role: 'senior_lo_admin',
+          userName: 'Dereje Solomon (Senior LO & Admin)',
+          pin: '2026',
+          locked: false
+        },
+        syncConfig: {
+          firebaseUrl: '',
+          branchPath: 'digaf/dire_dawa/daily_hub',
+          lastSyncStatus: 'Local Store Ready'
+        },
+        gpsPolicy: {
+          ...DEFAULT_GEOFENCE,
+          trackingEnabled: true
+        },
+        officerGps: pings,
+        entries: [
+          {
+            id: 'ent-101',
+            date: dateStr,
+            officerName: 'Dawit Bekele',
+            zone: 'Sabian & Kezira, Dire Dawa',
+            product: 'Minda 30',
+            borrower: 'Civil Servant Payroll Batch #14',
+            kebele: 'Sabian, Dire Dawa',
+            amountEtb: 48000,
+            stage: 'Field Verified',
+            risk: 'Normal',
+            verifiedBySenior: true,
+            notes: 'Salary verification completed; repayment aligned with monthly payroll cycle.',
+            gps: {
+              consented: true,
+              captured: true,
+              lat: 9.5965,
+              lng: 41.8602,
+              accuracyM: 22,
+              distanceKm: Number(haversineKm(9.5965, 41.8602, DEFAULT_GEOFENCE.lat, DEFAULT_GEOFENCE.lng).toFixed(2)),
+              insideGeofence: true,
+              capturedAt: '09:15 AM'
+            }
+          },
+          {
+            id: 'ent-102',
+            date: dateStr,
+            officerName: 'Selamawit Tadesse',
+            zone: 'Taiwan Market & Legehare, Dire Dawa',
+            product: 'Muya / SME',
+            borrower: 'Legehare Textile & General Trade',
+            kebele: 'Taiwan Market, Dire Dawa',
+            amountEtb: 125000,
+            stage: 'Appraised - Ready',
+            risk: 'Due Soon',
+            verifiedBySenior: false,
+            notes: 'Visited shop stock and trade license; cash flow steady ahead of market peak.',
+            gps: {
+              consented: true,
+              captured: true,
+              lat: 9.5911,
+              lng: 41.8661,
+              accuracyM: 18,
+              distanceKm: 0,
+              insideGeofence: true,
+              capturedAt: '09:42 AM'
+            }
+          },
+          {
+            id: 'ent-103',
+            date: dateStr,
+            officerName: 'Mahamed Abdi',
+            zone: 'Melka Jebdu & Gende Kore, Dire Dawa',
+            product: 'ዱቤ በድጋፍ (BNPL)',
+            borrower: 'Gende Kore Distributor Account',
+            kebele: 'Melka Jebdu, Dire Dawa',
+            amountEtb: 65000,
+            stage: 'Follow-Up Required',
+            risk: 'Overdue Watch',
+            verifiedBySenior: false,
+            notes: 'Promised partial settlement this afternoon; follow-up visit scheduled.',
+            gps: {
+              consented: true,
+              captured: true,
+              lat: 9.6032,
+              lng: 41.8515,
+              accuracyM: 30,
+              distanceKm: Number(haversineKm(9.6032, 41.8515, DEFAULT_GEOFENCE.lat, DEFAULT_GEOFENCE.lng).toFixed(2)),
+              insideGeofence: true,
+              capturedAt: '10:05 AM'
+            }
+          }
+        ],
+        riskWatchlist: [
+          { id: 'rw-1', borrower: 'Gende Kore Distributor #09', kebele: 'Melka Jebdu', status: 'Overdue', dueNote: 'Promised partial payment today' },
+          { id: 'rw-2', borrower: 'Sabian Provision Stall #22', kebele: 'Sabian', status: 'Due Soon', dueNote: 'Installment due in 2 days' }
+        ],
+        workflow: {
+          [dateStr]: {
+            consolidatedToManager: false,
+            consolidatedAt: null,
+            seniorNote: 'Dire Dawa daily pipeline reviewed by Dereje Solomon; priority given to verification & overdue follow-up.',
+            managerRemarks: '',
+            forwardedToCeo: false,
+            forwardedAt: null,
+            locked: false
+          }
+        },
+        auditLog: [
+          {
+            id: 'aud-1',
+            timestamp: new Date().toLocaleString(),
+            actor: 'Dereje Solomon (Senior LO & Admin)',
+            action: 'System Initialized',
+            details: 'Digaf Dire Dawa Daily Credit & Escalation Hub initialized ("Access Beyond Limit").'
+          }
+        ]
+      };
+    }
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const base = createDefaultState(parsed.activeDate || todayISO());
+          return {
+            ...base,
+            ...parsed,
+            session: { ...base.session, ...(parsed.session || {}) },
+            syncConfig: { ...base.syncConfig, ...(parsed.syncConfig || {}) },
+            gpsPolicy: { ...base.gpsPolicy, ...(parsed.gpsPolicy || {}) },
+            workflow: parsed.workflow || base.workflow
+          };
+        }
+      } catch (err) {
+        console.warn('Local storage load fallback:', err);
+      }
+      return createDefaultState();
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Local storage save issue:', err);
+      }
+    }
+
+    async function syncToFirebaseIfConfigured(reasonLabel = 'Updated') {
+      saveLocalState();
+      const baseUrl = (state.syncConfig?.firebaseUrl || '').trim().replace(/\/+$/, '');
+      const pathKey = (state.syncConfig?.branchPath || 'digaf/dire_dawa/daily_hub').trim().replace(/^\/+|\/+$/g, '');
+      if (!baseUrl) {
+        state.syncConfig.lastSyncStatus = 'Local Store Ready';
+        updateSyncBadge();
+        return;
+      }
+      try {
+        const endpoint = `${baseUrl}/${pathKey}.json`;
+        const resp = await fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            reason: reasonLabel,
+            data: state
+          })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        state.syncConfig.lastSyncStatus = `Synced (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+        saveLocalState();
+      } catch (err) {
+        state.syncConfig.lastSyncStatus = 'Offline / Local Queued';
+      }
+      updateSyncBadge();
+    }
+
+    function updateSyncBadge() {
+      const online = navigator.onLine;
+      const dot = document.getElementById('sync-status-dot');
+      const text = document.getElementById('sync-status-text');
+      const statusLabel = state.syncConfig?.lastSyncStatus || 'Local Store Ready';
+      if (text) text.textContent = online ? statusLabel : 'Offline (Queued Locally)';
+      if (dot) {
+        dot.className = `w-2 h-2 rounded-full ${online ? 'bg-[#7c3aed]' : 'bg-amber-500'}`;
+      }
+    }
+
+    function recordAudit(action, details) {
+      const actor = state.session?.userName || 'System';
+      state.auditLog.unshift({
+        id: `aud-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: new Date().toLocaleString(),
+        actor,
+        action,
+        details
+      });
+      if (state.auditLog.length > 150) {
+        state.auditLog = state.auditLog.slice(0, 150);
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__digafToastTimer);
+      window.__digafToastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3400);
+    }
+
+    // Role & Session Controls
+    function getRole() {
+      return state.session?.role || 'senior_lo_admin';
+    }
+
+    function isAdminOrSenior() {
+      return getRole() === 'senior_lo_admin';
+    }
+
+    function isManager() {
+      return getRole() === 'branch_manager';
+    }
+
+    function isCeo() {
+      return getRole() === 'ops_ceo';
+    }
+
+    function isJunior() {
+      return getRole() === 'junior_lo';
+    }
+
+    function openSignInModal() {
+      document.getElementById('signin-modal')?.classList.remove('hidden');
+    }
+
+    function closeSignInModal() {
+      document.getElementById('signin-modal')?.classList.add('hidden');
+    }
+
+    async function switchActiveRole(roleKey, displayName) {
+      state.session.role = roleKey;
+      state.session.userName = displayName;
+      recordAudit('Role Session Switched', `Active profile set to ${displayName} (${roleKey}).`);
+      closeSignInModal();
+      await syncToFirebaseIfConfigured('Role switch');
+      renderAll();
+      showToast(`Switched to ${displayName}`);
+    }
+
+    function lockSession() {
+      state.session.locked = true;
+      saveLocalState();
+      document.getElementById('session-lock-screen')?.classList.remove('hidden');
+    }
+
+    function unlockSession() {
+      const pinInput = document.getElementById('unlock-pin-input');
+      const enteredPin = (pinInput?.value || '').trim();
+      const expectedPin = state.session?.pin || '2026';
+      if (enteredPin !== expectedPin) {
+        showToast('Invalid session PIN. Use 2026 for demo access.');
+        return;
+      }
+      state.session.locked = false;
+      saveLocalState();
+      document.getElementById('session-lock-screen')?.classList.add('hidden');
+      showToast('Session unlocked.');
+    }
+
+    // Navigation Tabs
+    function switchTab(tabName) {
+      const tabs = ['workflow', 'tools', 'gps', 'audit'];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const active = t === tabName;
+        if (panel) panel.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.className = active
+            ? 'nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer bg-[#5b21b6] text-white'
+            : 'nav-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#1e1b4b]';
+        }
+      });
+    }
+
+    // Workflow & Daily Report Helpers
+    function getWorkflowForDate(dateStr = state.activeDate) {
+      if (!state.workflow[dateStr]) {
+        state.workflow[dateStr] = {
+          consolidatedToManager: false,
+          consolidatedAt: null,
+          seniorNote: '',
+          managerRemarks: '',
+          forwardedToCeo: false,
+          forwardedAt: null,
+          locked: false
+        };
+      }
+      return state.workflow[dateStr];
+    }
+
+    function getEntriesForActiveDate() {
+      const all = state.entries.filter((e) => e.date === state.activeDate);
+      if (isJunior()) {
+        const currentOfficer = state.session.userName.includes('Dawit') ? 'Dawit Bekele' : 'Dawit Bekele';
+        return all.filter((e) => e.officerName === currentOfficer);
+      }
+      return all;
+    }
+
+    async function handleDateChange() {
+      const picker = document.getElementById('reporting-date-picker');
+      if (picker && picker.value) {
+        state.activeDate = picker.value;
+        getWorkflowForDate(state.activeDate);
+        await syncToFirebaseIfConfigured('Date change');
+        renderAll();
+      }
+    }
+
+    // Geolocation & Haversine Distance (Dire Dawa Geofence)
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = (d) => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function evaluateGeofence(lat, lng) {
+      const g = state.gpsPolicy;
+      const dist = haversineKm(lat, lng, g.lat, g.lng);
+      return {
+        distanceKm: Number(dist.toFixed(2)),
+        insideGeofence: dist <= g.radiusKm
+      };
+    }
+
+    function useDireDawaFallbackPin() {
+      const officerName = document.getElementById('entry-officer')?.value || 'Dawit Bekele';
+      const match = JUNIOR_ROSTER.find((j) => j.name === officerName) || JUNIOR_ROSTER[0];
+      const evalRes = evaluateGeofence(match.pin.lat, match.pin.lng);
+      juniorGpsDraft = {
+        consented: true,
+        captured: true,
+        lat: match.pin.lat,
+        lng: match.pin.lng,
+        accuracyM: match.pin.accuracyM,
+        distanceKm: evalRes.distanceKm,
+        insideGeofence: evalRes.insideGeofence,
+        capturedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      renderJuniorGpsStatus();
+      showToast(`Attached Dire Dawa field check-in pin for ${officerName}.`);
+    }
+
+    function captureJuniorGps() {
+      const consent = document.getElementById('junior-gps-consent')?.checked !== false;
+      if (!consent) {
+        showToast('Please check your location consent box first.');
+        return;
+      }
+      if (!state.gpsPolicy.trackingEnabled) {
+        showToast('Field tracking is paused by Admin (Dereje Solomon).');
+        return;
+      }
+      if (!navigator.geolocation) {
+        useDireDawaFallbackPin();
+        return;
+      }
+      showToast('Requesting GPS coordinates...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(5));
+          const lng = Number(pos.coords.longitude.toFixed(5));
+          const accuracyM = Math.round(pos.coords.accuracy || 25);
+          const evalRes = evaluateGeofence(lat, lng);
+          juniorGpsDraft = {
+            consented: true,
+            captured: true,
+            lat,
+            lng,
+            accuracyM,
+            distanceKm: evalRes.distanceKm,
+            insideGeofence: evalRes.insideGeofence,
+            capturedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          };
+          renderJuniorGpsStatus();
+          showToast(`GPS captured (${evalRes.distanceKm} km from Dire Dawa center).`);
+        },
+        () => {
+          useDireDawaFallbackPin();
+        },
+        { enableHighAccuracy: true, timeout: 7000 }
+      );
+    }
+
+    function renderJuniorGpsStatus() {
+      const el1 = document.getElementById('junior-self-gps-summary');
+      const el2 = document.getElementById('gps-tab-junior-status');
+      const msg = juniorGpsDraft && juniorGpsDraft.captured
+        ? `Checked in at ${juniorGpsDraft.capturedAt} • ${juniorGpsDraft.insideGeofence ? 'Inside Geofence' : 'Outside Geofence'} (${juniorGpsDraft.distanceKm} km, ±${juniorGpsDraft.accuracyM}m)`
+        : 'Not checked in yet for current entry.';
+      if (el1) el1.textContent = msg;
+      if (el2) el2.textContent = `My Own Status: ${msg}`;
+    }
+
+    async function handleJuniorEntrySubmit(event) {
+      event.preventDefault();
+      const wf = getWorkflowForDate(state.activeDate);
+      if (wf.locked && !isAdminOrSenior()) {
+        showToast('Daily report is locked. Contact Dereje Solomon (Admin).');
+        return;
+      }
+      if (isCeo()) {
+        showToast('Operational CEO view is read-only for raw field entries.');
+        return;
+      }
+
+      const officerName = document.getElementById('entry-officer').value;
+      const rosterItem = JUNIOR_ROSTER.find((j) => j.name === officerName) || JUNIOR_ROSTER[0];
+      const consent = document.getElementById('junior-gps-consent')?.checked !== false;
+
+      let gpsPayload = {
+        consented: consent,
+        captured: false,
+        lat: null,
+        lng: null,
+        accuracyM: null,
+        distanceKm: null,
+        insideGeofence: false,
+        capturedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      if (consent && state.gpsPolicy.trackingEnabled) {
+        if (juniorGpsDraft && juniorGpsDraft.captured) {
+          const ev = evaluateGeofence(juniorGpsDraft.lat, juniorGpsDraft.lng);
+          gpsPayload = { ...juniorGpsDraft, distanceKm: ev.distanceKm, insideGeofence: ev.insideGeofence };
+        } else if (state.gpsPolicy.requireOnSubmit) {
+          const ev = evaluateGeofence(rosterItem.pin.lat, rosterItem.pin.lng);
+          gpsPayload = {
+            consented: true,
+            captured: true,
+            lat: rosterItem.pin.lat,
+            lng: rosterItem.pin.lng,
+            accuracyM: rosterItem.pin.accuracyM,
+            distanceKm: ev.distanceKm,
+            insideGeofence: ev.insideGeofence,
+            capturedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          };
+        }
+      }
+
+      const amountEtb = Math.max(0, Number(document.getElementById('entry-amount').value || 0));
+      const product = document.getElementById('entry-product').value;
+      const newEntry = {
+        id: `ent-${Date.now()}`,
+        date: state.activeDate,
+        officerName,
+        zone: rosterItem.zone,
+        product,
+        borrower: document.getElementById('entry-borrower').value.trim(),
+        kebele: document.getElementById('entry-kebele').value.trim(),
+        amountEtb,
+        stage: document.getElementById('entry-stage').value,
+        risk: document.getElementById('entry-risk').value,
+        verifiedBySenior: false,
+        notes: document.getElementById('entry-notes').value.trim(),
+        gps: gpsPayload
+      };
+
+      state.entries.unshift(newEntry);
+      if (gpsPayload.captured) {
+        state.officerGps[officerName] = {
+          lat: gpsPayload.lat,
+          lng: gpsPayload.lng,
+          accuracyM: gpsPayload.accuracyM,
+          distanceKm: gpsPayload.distanceKm,
+          insideGeofence: gpsPayload.insideGeofence,
+          source: 'Daily Entry Check-In',
+          timestamp: gpsPayload.capturedAt
+        };
+      }
+
+      juniorGpsDraft = null;
+      document.getElementById('entry-borrower').value = '';
+      document.getElementById('entry-notes').value = '';
+      recordAudit('Daily Credit Entry Submitted', `${officerName} logged ${formatEtb(amountEtb)} (${product}) in ${newEntry.kebele}.`);
+      await syncToFirebaseIfConfigured('New daily credit entry');
+      renderAll();
+      showToast('Submitted daily credit entry to Senior Loan Officer.');
+    }
+
+    async function toggleSeniorVerifyEntry(entryId) {
+      if (!isAdminOrSenior()) {
+        showToast('Only Senior Loan Officer / Admin (Dereje Solomon) can verify junior entries.');
+        return;
+      }
+      const target = state.entries.find((e) => e.id === entryId);
+      if (!target) return;
+      target.verifiedBySenior = !target.verifiedBySenior;
+      recordAudit(
+        target.verifiedBySenior ? 'Entry Verified by Senior LO' : 'Entry Verification Cleared',
+        `${target.officerName} — ${target.borrower} (${formatEtb(target.amountEtb)})`
+      );
+      await syncToFirebaseIfConfigured('Senior entry verification');
+      renderAll();
+    }
+
+    async function consolidateAndEscalateToManager() {
+      if (!isAdminOrSenior()) {
+        showToast('Only Dereje Solomon (Senior LO & Admin) can consolidate and escalate to Branch Manager.');
+        return;
+      }
+      const wf = getWorkflowForDate(state.activeDate);
+      wf.seniorNote = document.getElementById('senior-consolidation-note')?.value.trim() || wf.seniorNote;
+      wf.consolidatedToManager = true;
+      wf.consolidatedAt = new Date().toLocaleString();
+      recordAudit('Consolidated & Escalated to Branch Manager', `Dire Dawa report for ${state.activeDate} escalated by Dereje Solomon.`);
+      await syncToFirebaseIfConfigured('Escalated to Branch Manager');
+      renderAll();
+      showToast('Consolidated daily report and escalated to Dire Dawa Branch Manager.');
+    }
+
+    async function saveManagerRemarks() {
+      if (!isManager() && !isAdminOrSenior()) {
+        showToast('Only Dire Dawa Branch Manager (or Admin) can save Branch Manager remarks.');
+        return;
+      }
+      const wf = getWorkflowForDate(state.activeDate);
+      wf.managerRemarks = document.getElementById('manager-remarks-input')?.value.trim() || '';
+      recordAudit('Branch Manager Remarks Saved', `Dire Dawa Branch Manager updated remarks for ${state.activeDate}.`);
+      await syncToFirebaseIfConfigured('Manager remarks');
+      renderAll();
+      showToast('Saved Dire Dawa Branch Manager remarks.');
+    }
+
+    async function forwardToOperationalCeo() {
+      if (!isManager() && !isAdminOrSenior()) {
+        showToast('Only the Dire Dawa Branch Manager (or Admin) can forward the report to the Operational CEO.');
+        return;
+      }
+      const wf = getWorkflowForDate(state.activeDate);
+      if (!wf.consolidatedToManager) {
+        showToast('Consolidate and escalate to Branch Manager first.');
+        return;
+      }
+      wf.managerRemarks = document.getElementById('manager-remarks-input')?.value.trim() || wf.managerRemarks;
+      wf.forwardedToCeo = true;
+      wf.forwardedAt = new Date().toLocaleString();
+      recordAudit('Forwarded to Operational CEO (Addis Ababa)', `Escalated Dire Dawa daily report (${state.activeDate}) sent to Operational CEO.`);
+      await syncToFirebaseIfConfigured('Forwarded to Operational CEO');
+      renderAll();
+      showToast('Forwarded Dire Dawa daily report to Operational CEO in Addis Ababa.');
+    }
+
+    async function toggleDailyReportLock() {
+      if (!isAdminOrSenior()) {
+        showToast('Report lock/unlock is restricted to Admin (Dereje Solomon).');
+        return;
+      }
+      const wf = getWorkflowForDate(state.activeDate);
+      wf.locked = !wf.locked;
+      recordAudit(wf.locked ? 'Daily Report Locked' : 'Daily Report Unlocked', `Date ${state.activeDate} lock toggled by Dereje Solomon.`);
+      await syncToFirebaseIfConfigured('Report lock state');
+      renderAll();
+      showToast(wf.locked ? 'Daily report locked.' : 'Daily report unlocked.');
+    }
+
+    function buildFormattedReportText() {
+      const allDateEntries = state.entries.filter((e) => e.date === state.activeDate);
+      const wf = getWorkflowForDate(state.activeDate);
+      const totalAmount = allDateEntries.reduce((sum, e) => sum + Number(e.amountEtb || 0), 0);
+      const riskCount = allDateEntries.filter((e) => e.risk !== 'Normal').length;
+      const verifiedCount = allDateEntries.filter((e) => e.verifiedBySenior).length;
+
+      const lines = [
+        `DIGAF MICROFINANCE — DIRE DAWA BRANCH ("Access Beyond Limit")`,
+        `Daily Credit & Escalation Report | Date: ${state.activeDate}`,
+        `Lead & Admin: Dereje Solomon (+251938666679 | derudreams@gmail.com)`,
+        `------------------------------------------------------------`,
+        `Entries Logged: ${allDateEntries.length} | Verified by Senior LO: ${verifiedCount}`,
+        `Total Pipeline / Volume: ${formatEtb(totalAmount)} | Risk / Watch Items: ${riskCount}`,
+        `Status: Senior Consolidated=${wf.consolidatedToManager ? 'YES' : 'NO'} | Forwarded to Ops CEO (Addis Ababa)=${wf.forwardedToCeo ? 'YES' : 'NO'}`,
+        ``,
+        `Senior LO Note (Dereje Solomon): ${wf.seniorNote || 'None'}`,
+        `Branch Manager Remarks: ${wf.managerRemarks || 'Pending'}`,
+        ``,
+        `Entries:`
+      ];
+
+      allDateEntries.forEach((e, idx) => {
+        lines.push(
+          `${idx + 1}. [${e.officerName}] ${e.product} — ${e.borrower} (${e.kebele}): ${formatEtb(e.amountEtb)} | ${e.stage} | Risk: ${e.risk} | GPS: ${e.gps?.captured ? `${e.gps.distanceKm} km (${e.gps.insideGeofence ? 'Inside' : 'Outside'})` : 'N/A'}`
+        );
+      });
+
+      return lines.join('\n');
+    }
+
+    function copyEscalationReport() {
+      const text = buildFormattedReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied formatted daily report to clipboard.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied formatted daily report.');
+    }
+
+    // Eligibility & Overdue Risk Helper
+    function calculateEligibility() {
+      const product = document.getElementById('calc-product')?.value || 'Minda 30';
+      const salary = Math.max(0, Number(document.getElementById('calc-salary')?.value || 0));
+      const requested = Math.max(0, Number(document.getElementById('calc-requested')?.value || 0));
+      const feeRate = Math.max(0, Number(document.getElementById('calc-fee-rate')?.value || 0));
+
+      let maxIndicative = 0;
+      let ruleNote = '';
+      if (product === 'Minda 30') {
+        maxIndicative = Math.min(10000, Math.round(salary / 3));
+        ruleNote = 'Indicative 1/3 of gross monthly salary, capped at 10,000 ETB.';
+      } else if (product === 'Demoz Salary Advance') {
+        maxIndicative = Math.min(150000, Math.round(salary * 5));
+        ruleNote = 'Indicative Demoz Salary Advance up to 5x gross monthly salary, capped at 150,000 ETB.';
+      } else if (product === 'Muya / SME') {
+        maxIndicative = Math.max(25000, Math.round(salary * 4));
+        ruleNote = 'Indicative SME cash-flow sizing subject to Dire Dawa business appraisal.';
+      } else {
+        maxIndicative = Math.min(50000, Math.round(salary * 2));
+        ruleNote = 'Indicative ዱቤ በድጋፍ (BNPL) limit subject to partner & repayment check.';
+      }
+
+      const feeEtb = Math.round((requested * feeRate) / 100);
+      const fitsCap = requested <= maxIndicative;
+      const box = document.getElementById('eligibility-result-box');
+      if (box) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-600">Indicative Max Limit:</span>
+            <span class="font-black text-[#4c1d95] text-sm">${formatEtb(maxIndicative)}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-600">Indicative Fee (${feeRate}%):</span>
+            <span class="font-bold text-[#1e1b4b]">${formatEtb(feeEtb)}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-600">Requested vs. Indicative Cap:</span>
+            <span class="px-2 py-0.5 rounded-full font-bold ${fitsCap ? 'bg-[#ede9fe] text-[#4c1d95]' : 'bg-amber-100 text-amber-900'}">
+              ${fitsCap ? 'Within Indicative Limit' : 'Exceeds Indicative Limit'}
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 pt-1">${escapeHtml(ruleNote)}</p>
+        `;
+      }
+    }
+
+    function pushCalculatorToDailyEntry() {
+      const product = document.getElementById('calc-product')?.value || 'Minda 30';
+      const requested = Math.max(0, Number(document.getElementById('calc-requested')?.value || 0));
+      const prodSelect = document.getElementById('entry-product');
+      const amtInput = document.getElementById('entry-amount');
+      if (prodSelect) prodSelect.value = product;
+      if (amtInput) amtInput.value = requested;
+      switchTab('workflow');
+      showToast(`Loaded ${formatEtb(requested)} (${product}) into Daily Log form.`);
+    }
+
+    async function addRiskWatchItem(event) {
+      event.preventDefault();
+      if (isCeo()) {
+        showToast('Operational CEO view is read-only.');
+        return;
+      }
+      const borrower = document.getElementById('risk-borrower').value.trim();
+      const kebele = document.getElementById('risk-kebele').value.trim();
+      const status = document.getElementById('risk-status').value;
+      state.riskWatchlist.unshift({
+        id: `rw-${Date.now()}`,
+        borrower,
+        kebele,
+        status,
+        dueNote: 'Logged for Dire Dawa field follow-up'
+      });
+      document.getElementById('risk-borrower').value = '';
+      document.getElementById('risk-kebele').value = '';
+      recordAudit('Overdue / Risk Watch Added', `${borrower} (${kebele}) marked as ${status}.`);
+      await syncToFirebaseIfConfigured('Risk watch item added');
+      renderRiskWatchlist();
+    }
+
+    function escalateWatchToEntry(watchId) {
+      const item = state.riskWatchlist.find((w) => w.id === watchId);
+      if (!item) return;
+      document.getElementById('entry-borrower').value = item.borrower;
+      document.getElementById('entry-kebele').value = item.kebele;
+      document.getElementById('entry-stage').value = 'Follow-Up Required';
+      document.getElementById('entry-risk').value = item.status === 'Overdue' ? 'Overdue Watch' : 'Due Soon';
+      document.getElementById('entry-notes').value = `Escalated from Dire Dawa risk watch (${item.status}): ${item.dueNote}`;
+      switchTab('workflow');
+      showToast(`Loaded ${item.borrower} into Daily Log for escalation.`);
+    }
+
+    // Admin GPS Policy & Field Officer Table Actions
+    async function saveGeofencePolicy() {
+      if (!isAdminOrSenior()) {
+        showToast('Only Admin (Dereje Solomon) can update Dire Dawa geofence settings.');
+        return;
+      }
+      const lat = Number(document.getElementById('geo-lat-input')?.value);
+      const lng = Number(document.getElementById('geo-lng-input')?.value);
+      const radiusKm = Math.max(1, Number(document.getElementById('geo-radius-input')?.value || 25));
+      const maxAccuracyM = Math.max(5, Number(document.getElementById('geo-accuracy-input')?.value || 150));
+      const requireOnSubmit = document.getElementById('geo-require-select')?.value === 'required';
+
+      state.gpsPolicy.lat = Number.isNaN(lat) ? DEFAULT_GEOFENCE.lat : lat;
+      state.gpsPolicy.lng = Number.isNaN(lng) ? DEFAULT_GEOFENCE.lng : lng;
+      state.gpsPolicy.radiusKm = radiusKm;
+      state.gpsPolicy.maxAccuracyM = maxAccuracyM;
+      state.gpsPolicy.requireOnSubmit = requireOnSubmit;
+
+      Object.keys(state.officerGps || {}).forEach((name) => {
+        const rec = state.officerGps[name];
+        if (rec && typeof rec.lat === 'number' && typeof rec.lng === 'number') {
+          const ev = evaluateGeofence(rec.lat, rec.lng);
+          rec.distanceKm = ev.distanceKm;
+          rec.insideGeofence = ev.insideGeofence;
+        }
+      });
+
+      recordAudit('GPS Geofence Policy Updated', `Center ${state.gpsPolicy.lat}, ${state.gpsPolicy.lng} | Radius ${radiusKm} km | Required=${requireOnSubmit}`);
+      await syncToFirebaseIfConfigured('Geofence policy updated');
+      renderAll();
+      showToast('Saved Dire Dawa GPS geofence policy.');
+    }
+
+    async function toggleFieldTrackingPolicy() {
+      if (!isAdminOrSenior()) {
+        showToast('Only Admin (Dereje Solomon) can toggle field GPS tracking.');
+        return;
+      }
+      state.gpsPolicy.trackingEnabled = !state.gpsPolicy.trackingEnabled;
+      recordAudit('Field GPS Tracking Toggled', `Tracking set to ${state.gpsPolicy.trackingEnabled ? 'ENABLED' : 'PAUSED'}.`);
+      await syncToFirebaseIfConfigured('Field tracking toggled');
+      renderAll();
+      showToast(`Field tracking ${state.gpsPolicy.trackingEnabled ? 'enabled' : 'paused'}.`);
+    }
+
+    async function pingOfficerGps(officerName) {
+      if (!isAdminOrSenior()) {
+        showToast('Only Admin (Dereje Solomon) can ping field loan officers.');
+        return;
+      }
+      const match = JUNIOR_ROSTER.find((j) => j.name === officerName) || JUNIOR_ROSTER[0];
+      const existing = state.officerGps[officerName] || match.pin;
+      const lat = existing.lat || match.pin.lat;
+      const lng = existing.lng || match.pin.lng;
+      const accuracyM = existing.accuracyM || match.pin.accuracyM;
+      const ev = evaluateGeofence(lat, lng);
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      state.officerGps[officerName] = {
+        lat,
+        lng,
+        accuracyM,
+        distanceKm: ev.distanceKm,
+        insideGeofence: ev.insideGeofence,
+        source: 'Admin GPS Ping',
+        timestamp: nowTime
+      };
+
+      recordAudit('Admin GPS Ping Executed', `Pinged ${officerName}: ${lat}, ${lng} (${ev.distanceKm} km, ${ev.insideGeofence ? 'Inside' : 'Outside'}).`);
+      await syncToFirebaseIfConfigured(`Ping ${officerName}`);
+      renderGpsSection();
+      showToast(`Pinged ${officerName} — ${ev.distanceKm} km from Dire Dawa center.`);
+    }
+
+    async function pingAllOfficersGps() {
+      if (!isAdminOrSenior()) {
+        showToast('Only Admin (Dereje Solomon) can ping all field loan officers.');
+        return;
+      }
+      for (const jo of JUNIOR_ROSTER) {
+        const existing = state.officerGps[jo.name] || jo.pin;
+        const ev = evaluateGeofence(existing.lat, existing.lng);
+        state.officerGps[jo.name] = {
+          lat: existing.lat,
+          lng: existing.lng,
+          accuracyM: existing.accuracyM,
+          distanceKm: ev.distanceKm,
+          insideGeofence: ev.insideGeofence,
+          source: 'Admin Batch GPS Ping',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        };
+      }
+      recordAudit('Admin Batch GPS Ping', `Pinged all ${JUNIOR_ROSTER.length} Dire Dawa field loan officers.`);
+      await syncToFirebaseIfConfigured('Batch GPS ping');
+      renderGpsSection();
+      showToast(`Pinged all ${JUNIOR_ROSTER.length} Dire Dawa field loan officers.`);
+    }
+
+    // Firebase & Reset Controls
+    async function saveFirebaseSyncConfig() {
+      if (!isAdminOrSenior()) {
+        showToast('Only Admin (Dereje Solomon) can change cloud sync settings.');
+        return;
+      }
+      state.syncConfig.firebaseUrl = (document.getElementById('firebase-db-url')?.value || '').trim();
+      state.syncConfig.branchPath = (document.getElementById('firebase-branch-path')?.value || 'digaf/dire_dawa/daily_hub').trim();
+      recordAudit('Firebase Sync Config Saved', state.syncConfig.firebaseUrl ? `Connected to ${state.syncConfig.branchPath}` : 'Using local storage only');
+      await syncToFirebaseIfConfigured('Sync configuration saved');
+      showToast('Saved sync configuration.');
+    }
+
+    async function resetDemoDataset() {
+      if (!isAdminOrSenior()) {
+        showToast('Only Admin (Dereje Solomon) can reset sample data.');
+        return;
+      }
+      const keepUrl = state.syncConfig?.firebaseUrl || '';
+      const keepPath = state.syncConfig?.branchPath || 'digaf/dire_dawa/daily_hub';
+      state = createDefaultState(todayISO());
+      state.syncConfig.firebaseUrl = keepUrl;
+      state.syncConfig.branchPath = keepPath;
+      recordAudit('Sample Dataset Reset', 'Restored fresh Dire Dawa sample pipeline for Dereje Solomon.');
+      await syncToFirebaseIfConfigured('Reset sample dataset');
+      renderAll();
+      showToast('Reset Dire Dawa sample data.');
+    }
+
+    // Render Functions
+    function renderAll() {
+      updateSyncBadge();
+      const datePicker = document.getElementById('reporting-date-picker');
+      if (datePicker) datePicker.value = state.activeDate;
+
+      const roleBadge = document.getElementById('active-role-badge');
+      if (roleBadge) roleBadge.textContent = state.session.userName;
+
+      const officerSelect = document.getElementById('entry-officer');
+      if (officerSelect) {
+        officerSelect.innerHTML = JUNIOR_ROSTER.map(
+          (jo) => `<option value="${escapeHtml(jo.name)}">${escapeHtml(jo.name)} (${escapeHtml(jo.zone.split(',')[0])})</option>`
+        ).join('');
+      }
+
+      const wf = getWorkflowForDate(state.activeDate);
+      const lockBadge = document.getElementById('report-lock-badge');
+      if (lockBadge) {
+        lockBadge.textContent = wf.locked ? 'Daily Report: Locked by Admin' : 'Daily Report: Open for Review';
+      }
+
+      const seniorNoteEl = document.getElementById('senior-consolidation-note');
+      if (seniorNoteEl && document.activeElement !== seniorNoteEl) {
+        seniorNoteEl.value = wf.seniorNote || '';
+      }
+
+      const mgrRemarksEl = document.getElementById('manager-remarks-input');
+      if (mgrRemarksEl && document.activeElement !== mgrRemarksEl) {
+        mgrRemarksEl.value = wf.managerRemarks || '';
+      }
+
+      renderCascadeStages(wf);
+      renderKpis();
+      renderJuniorEntries();
+      renderCeoEscalationBox(wf);
+      calculateEligibility();
+      renderRiskWatchlist();
+      renderGpsSection();
+      renderJuniorGpsStatus();
+      renderAuditLog();
+
+      const fbUrl = document.getElementById('firebase-db-url');
+      const fbPath = document.getElementById('firebase-branch-path');
+      if (fbUrl && document.activeElement !== fbUrl) fbUrl.value = state.syncConfig?.firebaseUrl || '';
+      if (fbPath && document.activeElement !== fbPath) fbPath.value = state.syncConfig?.branchPath || 'digaf/dire_dawa/daily_hub';
+    }
+
+    function renderCascadeStages(wf) {
+      const grid = document.getElementById('cascade-stages-grid');
+      if (!grid) return;
+      const dateEntries = state.entries.filter((e) => e.date === state.activeDate);
+
+      const stages = [
+        {
+          tier: 'Tier 1 • Dire Dawa',
+          title: 'Junior Loan Officers',
+          status: `${dateEntries.length} entry log(s)`,
+          done: dateEntries.length > 0
+        },
+        {
+          tier: 'Tier 2 • Senior LO & Admin',
+          title: 'Dereje Solomon',
+          status: wf.consolidatedToManager ? `Consolidated (${wf.consolidatedAt || 'Done'})` : 'Pending Consolidation',
+          done: wf.consolidatedToManager
+        },
+        {
+          tier: 'Tier 3 • Branch Leadership',
+          title: 'Dire Dawa Branch Manager',
+          status: wf.forwardedToCeo ? 'Forwarded to Ops CEO' : (wf.consolidatedToManager ? 'Ready for Review' : 'Awaiting Senior LO'),
+          done: wf.forwardedToCeo
+        },
+        {
+          tier: 'Tier 4 • Addis Ababa HQ',
+          title: 'Operational CEO',
+          status: wf.forwardedToCeo ? `Received (${wf.forwardedAt || 'Escalated'})` : 'Awaiting Escalation',
+          done: wf.forwardedToCeo
+        }
+      ];
+
+      grid.innerHTML = stages.map((st) => `
+        <div class="rounded-2xl border p-3.5 ${st.done ? 'bg-[#f5f3ff] border-violet-300' : 'bg-[#faf8ff] border-violet-100'}">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider ${st.done ? 'text-[#5b21b6]' : 'text-slate-400'}">${escapeHtml(st.tier)}</span>
+          <div class="text-sm font-extrabold text-[#1e1b4b] mt-0.5">${escapeHtml(st.title)}</div>
+          <div class="text-[11px] font-semibold ${st.done ? 'text-[#4c1d95]' : 'text-slate-500'} mt-1">${escapeHtml(st.status)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderKpis() {
+      const grid = document.getElementById('daily-kpi-grid');
+      if (!grid) return;
+      const entries = getEntriesForActiveDate();
+      const totalEtb = entries.reduce((sum, e) => sum + Number(e.amountEtb || 0), 0);
+      const verified = entries.filter((e) => e.verifiedBySenior).length;
+      const watchItems = entries.filter((e) => e.risk !== 'Normal').length;
+
+      const kpis = [
+        { label: 'Entries in View', value: String(entries.length), sub: `Date: ${state.activeDate}` },
+        { label: 'Total Credit Volume', value: formatEtb(totalEtb), sub: 'Dire Dawa branch pipeline' },
+        { label: 'Senior Verified', value: `${verified}/${entries.length}`, sub: 'Checked by Dereje Solomon' },
+        { label: 'Risk / Watch Flags', value: String(watchItems), sub: 'Due soon & overdue watch' }
+      ];
+
+      grid.innerHTML = kpis.map((k) => `
+        <div class="bg-[#faf8f5] rounded-2xl border border-stone-200/80 p-3.5">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">${escapeHtml(k.label)}</span>
+          <span class="text-base sm:text-lg font-black text-slate-900 block mt-0.5 truncate">${escapeHtml(k.value)}</span>
+          <span class="text-[11px] text-slate-500">${escapeHtml(k.sub)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderJuniorEntries() {
+      const listEl = document.getElementById('junior-entries-list');
+      const countBadge = document.getElementById('entries-count-badge');
+      const permPill = document.getElementById('jr-form-permission-pill');
+
+      if (permPill) {
+        if (isCeo()) {
+          permPill.textContent = 'Read-Only (CEO)';
+          permPill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#ede9fe] text-[#4c1d95]';
+        } else if (isJunior()) {
+          permPill.textContent = 'Own Entries Only';
+          permPill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#f5f3ff] text-[#5b21b6]';
+        } else {
+          permPill.textContent = 'Branch Review Active';
+          permPill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#ede9fe] text-[#4c1d95]';
+        }
+      }
+
+      const entries = getEntriesForActiveDate();
+      if (countBadge) countBadge.textContent = `${entries.length} ${entries.length === 1 ? 'Entry' : 'Entries'}`;
+      if (!listEl) return;
+
+      if (!entries.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 bg-[#f5f3ff] rounded-2xl p-4 border border-violet-200">No daily credit entries logged for ${escapeHtml(state.activeDate)} in this role view.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map((e) => {
+        const riskBadge = e.risk === 'Overdue Watch'
+          ? 'bg-red-100 text-red-800'
+          : (e.risk === 'Due Soon' ? 'bg-amber-100 text-amber-900' : 'bg-[#ede9fe] text-[#4c1d95]');
+
+        const gpsLine = e.gps?.captured
+          ? `GPS: ${e.gps.distanceKm} km (${e.gps.insideGeofence ? 'Inside Geofence' : 'Outside Geofence'}, ±${e.gps.accuracyM}m at ${e.gps.capturedAt})`
+          : 'GPS: Not attached';
+
+        const verifyBtn = isAdminOrSenior()
+          ? `<button type="button" onclick="toggleSeniorVerifyEntry('${escapeHtml(e.id)}')" class="no-print px-2.5 py-1 rounded-lg text-[11px] font-bold ${e.verifiedBySenior ? 'bg-[#5b21b6] text-white' : 'bg-white hover:bg-[#f5f3ff] text-[#1e1b4b] border border-violet-200'} transition cursor-pointer">
+               ${e.verifiedBySenior ? 'Verified ✓' : 'Verify Entry'}
+             </button>`
+          : `<span class="text-[11px] font-bold ${e.verifiedBySenior ? 'text-[#5b21b6]' : 'text-slate-400'}">${e.verifiedBySenior ? 'Verified by Senior LO' : 'Pending Verification'}</span>`;
+
+        return `
+          <div class="rounded-2xl border border-violet-200/80 bg-[#f5f3ff] p-3.5 space-y-2">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-extrabold text-xs text-[#1e1b4b]">${escapeHtml(e.borrower)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white border border-violet-200 text-[#4c1d95]">${escapeHtml(e.product)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${riskBadge}">${escapeHtml(e.risk)}</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-0.5">
+                  Officer: <strong>${escapeHtml(e.officerName)}</strong> • ${escapeHtml(e.kebele)} • Stage: <strong>${escapeHtml(e.stage)}</strong>
+                </p>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-black text-[#4c1d95]">${escapeHtml(formatEtb(e.amountEtb))}</div>
+                <div class="mt-1">${verifyBtn}</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700">${escapeHtml(e.notes)}</p>
+            <p class="text-[10px] font-semibold text-slate-500">${escapeHtml(gpsLine)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCeoEscalationBox(wf) {
+      const titleEl = document.getElementById('ceo-escalation-title');
+      const badgeEl = document.getElementById('ceo-escalation-badge');
+      const previewEl = document.getElementById('ceo-report-preview');
+
+      if (wf.forwardedToCeo) {
+        if (titleEl) titleEl.textContent = `Escalated Dire Dawa Report — ${state.activeDate}`;
+        if (badgeEl) badgeEl.textContent = `Received by Ops CEO (${wf.forwardedAt || 'Escalated'})`;
+      } else {
+        if (titleEl) titleEl.textContent = `Draft Executive Preview — ${state.activeDate}`;
+        if (badgeEl) badgeEl.textContent = wf.consolidatedToManager ? 'With Branch Manager' : 'Pending Senior Consolidation';
+      }
+
+      if (previewEl) {
+        previewEl.textContent = buildFormattedReportText();
+      }
+    }
+
+    function renderRiskWatchlist() {
+      const listEl = document.getElementById('risk-tracker-list');
+      if (!listEl) return;
+      if (!state.riskWatchlist.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500">No overdue or watch accounts listed.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.riskWatchlist.map((w) => {
+        const badgeClass = w.status === 'Overdue'
+          ? 'bg-red-100 text-red-800'
+          : (w.status === 'Due Soon' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-[#0f5132]');
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-stone-200 bg-[#faf8f5] p-3 text-xs">
+            <div>
+              <div class="flex items-center gap-2">
+                <strong class="text-slate-900">${escapeHtml(w.borrower)}</strong>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${escapeHtml(w.status)}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(w.kebele)} • ${escapeHtml(w.dueNote)}</p>
+            </div>
+            <button type="button" onclick="escalateWatchToEntry('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-slate-800 border border-stone-300 text-[11px] font-bold transition cursor-pointer">
+              Escalate to Daily Log
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGpsSection() {
+      const juniorCard = document.getElementById('junior-gps-only-card');
+      const adminCard = document.getElementById('admin-gps-control-card');
+      const canSeeAdminGps = isAdminOrSenior() || isManager();
+
+      if (juniorCard) juniorCard.classList.toggle('hidden', canSeeAdminGps);
+      if (adminCard) adminCard.classList.toggle('hidden', !canSeeAdminGps);
+      if (!canSeeAdminGps) return;
+
+      const g = state.gpsPolicy;
+      const latIn = document.getElementById('geo-lat-input');
+      const lngIn = document.getElementById('geo-lng-input');
+      const radIn = document.getElementById('geo-radius-input');
+      const accIn = document.getElementById('geo-accuracy-input');
+      const reqSel = document.getElementById('geo-require-select');
+      const toggleBtn = document.getElementById('toggle-tracking-policy-btn');
+      const summaryEl = document.getElementById('geofence-active-summary');
+
+      if (latIn && document.activeElement !== latIn) latIn.value = g.lat;
+      if (lngIn && document.activeElement !== lngIn) lngIn.value = g.lng;
+      if (radIn && document.activeElement !== radIn) radIn.value = g.radiusKm;
+      if (accIn && document.activeElement !== accIn) accIn.value = g.maxAccuracyM;
+      if (reqSel && document.activeElement !== reqSel) reqSel.value = g.requireOnSubmit ? 'required' : 'optional';
+
+      if (toggleBtn) {
+        toggleBtn.textContent = g.trackingEnabled ? 'Field Tracking: ENABLED' : 'Field Tracking: PAUSED';
+      }
+      if (summaryEl) {
+        summaryEl.textContent = `Center: ${g.lat.toFixed(4)}° N, ${g.lng.toFixed(4)}° E • Radius: ${g.radiusKm} km • Max Acc: ±${g.maxAccuracyM}m`;
+      }
+
+      const tbody = document.getElementById('gps-officer-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = JUNIOR_ROSTER.map((jo) => {
+        const rec = state.officerGps[jo.name] || {};
+        const hasCoord = typeof rec.lat === 'number' && typeof rec.lng === 'number';
+        const ev = hasCoord ? evaluateGeofence(rec.lat, rec.lng) : { distanceKm: null, insideGeofence: false };
+        const distText = typeof ev.distanceKm === 'number' ? `${ev.distanceKm} km` : '—';
+        const coordText = hasCoord ? `${rec.lat.toFixed(4)}° N, ${rec.lng.toFixed(4)}° E` : 'No pin yet';
+        const accText = rec.accuracyM ? `±${rec.accuracyM}m` : '—';
+        const timeText = rec.timestamp || 'Pending';
+
+        const statusBadge = hasCoord
+          ? (ev.insideGeofence
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ede9fe] text-[#4c1d95]">Inside Geofence</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">Outside Geofence</span>')
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f5f3ff] text-slate-600">No Check-In</span>';
+
+        return `
+          <tr class="hover:bg-[#faf8f5]">
+            <td class="py-2.5 px-3">
+              <div class="font-extrabold text-slate-900">${escapeHtml(jo.name)}</div>
+              <div class="text-[10px] text-slate-500">${escapeHtml(jo.zone)}</div>
+            </td>
+            <td class="py-2.5 px-3 font-semibold text-slate-700 whitespace-nowrap">${escapeHtml(coordText)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(distText)}</td>
+            <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(accText)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(timeText)}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <button type="button" onclick="pingOfficerGps('${escapeHtml(jo.name)}')" class="px-2.5 py-1 rounded-lg bg-[#0f5132] hover:bg-[#0b3e26] text-white text-[11px] font-bold transition cursor-pointer">
+                GPS Ping
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAuditLog() {
+      const listEl = document.getElementById('audit-log-list');
+      const pillEl = document.getElementById('audit-count-pill');
+      const logs = state.auditLog || [];
+      if (pillEl) pillEl.textContent = `${logs.length} ${logs.length === 1 ? 'Event' : 'Events'}`;
+      if (!listEl) return;
+
+      listEl.innerHTML = logs.map((item) => `
+        <div class="rounded-xl border border-stone-200 bg-[#faf8f5] p-3">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="font-extrabold text-slate-900">${escapeHtml(item.action)}</span>
+            <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(item.timestamp)}</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#0f5132] mt-0.5">${escapeHtml(item.actor)}</p>
+          <p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(item.details)}</p>
+        </div>
+      `).join('');
+    }
+
+    // PWA Manifest & Service Worker Setup
+    function setupPwa() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#4c1d95"/><circle cx="96" cy="96" r="68" fill="none" stroke="#ddd6fe" stroke-width="6" stroke-dasharray="12 8"/><path d="M52 132L96 54L140 132H52Z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/><path d="M96 76L120 120H72L96 76Z" fill="#a78bfa"/></svg>`;
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+        const manifestObj = {
+          name: 'Digaf Dire Dawa Daily Credit & Escalation Hub',
+          short_name: 'Digaf DD Hub',
+          description: 'Access Beyond Limit — Dire Dawa Daily Credit Reporting & Escalation Hub by Dereje Solomon',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f5f3ff',
+          theme_color: '#5b21b6',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const linkEl = document.getElementById('dynamic-manifest-link');
+        if (linkEl) linkEl.href = manifestUrl;
+
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          const swCode = `
+            const CACHE_NAME = 'digaf-dd-hub-cache-v1';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+              event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']).catch(() => {})));
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request).catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA setup fallback:', err);
+      }
+    }
+
+    function openInstallModal() {
+      const nativeBtn = document.getElementById('trigger-native-install-btn');
+      const statusEl = document.getElementById('pwa-prompt-status');
+      if (deferredInstallPrompt && nativeBtn) {
+        nativeBtn.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = 'Direct browser install prompt is ready for this device.';
+      } else if (nativeBtn) {
+        nativeBtn.classList.add('hidden');
+      }
+      document.getElementById('install-modal')?.classList.remove('hidden');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('install-modal')?.classList.add('hidden');
+    }
+
+    async function triggerNativeInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      closeInstallModal();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.addEventListener('online', updateSyncBadge);
+    window.addEventListener('offline', updateSyncBadge);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupPwa();
+      if (state.session?.locked) {
+        document.getElementById('session-lock-screen')?.classList.remove('hidden');
+      }
+      renderAll();
+    });
+  </script>
 </body>
 </html>
+```
