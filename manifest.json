@@ -1,7 +1,7 @@
 {
   "name": "Digaf Loan Calculator",
   "short_name": "Digaf Calc",
-  "description": "Professional Loan Calculation System for Digaf",
+  "description": "Professional Loan Calculation System",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
